@@ -138,10 +138,3 @@ html:has(#wedding-gate[open]) {
     display: none;
   }
 }
-
-@media (max-width: 600px) and (orientation: portrait) {
-  /* The groom begins the second exported section. Its countdown sits about 61vw below that section's top. */
-  #PBhZ9sb8lC838g7f {
-    min-height: calc(100svh - 54vw);
-  }
-}
