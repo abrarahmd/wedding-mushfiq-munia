@@ -59,7 +59,7 @@ html:has(#wedding-gate[open]) {
   width: 50%;
   background: url("wedding-gate.webp") left center / 200% 100% no-repeat;
   transform-origin: left center;
-  transition: transform 1150ms cubic-bezier(.55, .05, .24, 1);
+  transition: transform 1950ms cubic-bezier(.55, .05, .24, 1);
 }
 
 .wedding-gate-panel:last-child {
@@ -70,7 +70,7 @@ html:has(#wedding-gate[open]) {
 }
 
 #wedding-gate.is-opening {
-  animation: wedding-gate-reveal 1200ms ease both;
+  animation: wedding-gate-reveal 2000ms ease both;
 }
 
 .is-opening .wedding-gate-panel {
