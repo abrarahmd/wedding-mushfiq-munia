@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Lancelot;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/d5706af7792565c47e96e6ed6c96b59d.woff") format("woff");
+}
+
 html:has(#wedding-gate[open]) {
   overflow: hidden;
 }
@@ -5,6 +13,7 @@ html:has(#wedding-gate[open]) {
 #wedding-gate {
   position: fixed;
   inset: 0;
+  isolation: isolate;
   width: 100%;
   height: 100%;
   max-width: none;
@@ -23,9 +32,9 @@ html:has(#wedding-gate[open]) {
 
 .wedding-gate-button {
   display: grid;
+  grid-template-areas: "gate";
   place-items: center;
   align-content: center;
-  gap: 12px;
   width: 100%;
   height: 100%;
   padding: 12px;
@@ -42,49 +51,66 @@ html:has(#wedding-gate[open]) {
 }
 
 .wedding-gate-button:focus-visible .wedding-gate-prompt {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
 }
 
 .wedding-gate-prompt {
+  grid-area: gate;
+  align-self: end;
   position: relative;
   z-index: 2;
-  padding: .2em .65em;
-  color: #643d29;
-  background: #fbdcd1;
-  border-radius: 999px;
-  font: italic clamp(24px, 6vw, 34px) / 1.2 Georgia, serif;
+  margin-bottom: clamp(8px, 2dvh, 18px);
+  padding-inline: .2em;
+  color: #57351f;
+  font: 400 clamp(28px, min(8vw, 5dvh), 44px) / 1.1 Lancelot, Georgia, serif;
+  text-align: center;
+  text-shadow: 0 1px 8px #fff1e7;
+  white-space: nowrap;
 }
 
-.wedding-gate-particles {
+.wedding-gate-effects {
   position: absolute;
   inset: 0;
   z-index: 1;
-  overflow: hidden;
   pointer-events: none;
 }
 
-.wedding-gate-particles span {
-  position: absolute;
-  top: -2rem;
-  text-shadow: 0 0 5px #fff5e3;
-  animation: wedding-gate-fall var(--fall-duration) var(--fall-delay) linear infinite;
+.has-effects .wedding-gate-effects {
+  /* The invitation's original sparkles, pink petals, and falling blossoms. */
+  background-image:
+    url("video/1bbabd216e33485b3dda884afecac390.gif"),
+    url("video/f7065a17774e39f6d765cfa90f1eb009.gif"),
+    url("video/5009416c315c57cbb5b82d43d831b33d.gif");
+  background-position: center;
+  background-size: 100% 100%, cover, cover;
+  background-repeat: no-repeat;
 }
 
-@keyframes wedding-gate-fall {
-  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
-  12%, 84% { opacity: .85; }
-  100% {
-    opacity: 0;
-    transform: translate(var(--fall-drift), calc(100dvh + 4rem)) rotate(240deg);
+@media (min-width: 768px) {
+  .has-effects .wedding-gate-effects {
+    background-image:
+      url("video/74922968945bef6d8f139cb7d942b51e.gif"),
+      url("video/f7065a17774e39f6d765cfa90f1eb009.gif"),
+      url("video/dbff07b6e6e12060827ff133e0ee8a4e.gif");
+    background-size: 100% 100%, cover, min(100vw, 960px) auto;
+  }
+}
+
+@media (orientation: portrait) {
+  .has-effects .wedding-gate-effects {
+    background-size: 100% 34%, auto 68%, cover;
+    background-repeat: repeat-y, repeat-y, no-repeat;
   }
 }
 
 .wedding-gate-art {
   --gate-ratio: .56254;
+  grid-area: gate;
   position: relative;
   display: block;
-  width: min(calc(100vw - 24px), 490px, (100dvh - 96px) * var(--gate-ratio));
+  width: min(calc(100vw - 24px), 490px, (100dvh - 40px) * var(--gate-ratio));
   aspect-ratio: var(--gate-ratio);
   perspective: 1100px;
   mask-image: linear-gradient(to right, transparent, black 4% 96%, transparent),
@@ -134,7 +160,7 @@ html:has(#wedding-gate[open]) {
     transition: none;
   }
 
-  .wedding-gate-particles {
+  .wedding-gate-effects {
     display: none;
   }
 }

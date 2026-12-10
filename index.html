@@ -62,7 +62,7 @@
 </script><script nonce="df57b9cf-1c5f-459a-8cdd-f25ce34db1c0">
     window.C_CAPTCHA_KEY = '6LdpNmIrAAAAAHQVezN3pBAfDjQQ2qUpo881f24o';
 </script><link rel="preload" href="_assets/wedding-gate.webp" as="image">
-<link rel="stylesheet" href="_assets/wedding-gate.css?v=4">
+<link rel="stylesheet" href="_assets/wedding-gate.css?v=5">
 <style>
   /* The exported player adds this overlay to decorative invitation clips. */
   #root .Lqh_3w {
@@ -78,7 +78,7 @@
     </span>
     <span class="wedding-gate-prompt" aria-live="polite">Tap for magic</span>
   </button>
-  <div class="wedding-gate-particles" aria-hidden="true"></div>
+  <div class="wedding-gate-effects" aria-hidden="true"></div>
 </dialog>
 <audio id="wedding-background-music" src="_assets/wedding-music.mp3" loop preload="none"></audio>
 <script>
@@ -87,31 +87,12 @@
   const openButton = gate.querySelector('button');
   const audio = document.getElementById('wedding-background-music');
   const prompt = gate.querySelector('.wedding-gate-prompt');
-  const particles = gate.querySelector('.wedding-gate-particles');
-
-  function startPetalFall() {
-    const symbols = ['✿', '✦', '❀', '✧'];
-    const colors = ['#bd5472', '#996224', '#df829a', '#a77440'];
-
-    for (let index = 0; index < 24; index++) {
-      const particle = document.createElement('span');
-      const variant = index % symbols.length;
-      particle.textContent = symbols[variant];
-      particle.style.color = colors[variant];
-      particle.style.left = `${(index + Math.random()) / 24 * 100}%`;
-      particle.style.fontSize = `${12 + Math.random() * 17}px`;
-      particle.style.setProperty('--fall-duration', `${5 + Math.random() * 5}s`);
-      particle.style.setProperty('--fall-delay', `-${Math.random() * 6}s`);
-      particle.style.setProperty('--fall-drift', `${Math.random() * 90 - 45}px`);
-      particles.append(particle);
-    }
-  }
 
   gate.addEventListener('cancel', event => event.preventDefault());
   openButton.addEventListener('click', () => {
     audio.play().catch(() => {});
-    prompt.textContent = 'tap to open gate';
-    startPetalFall();
+    prompt.textContent = 'Tap to open gate';
+    gate.classList.add('has-effects');
     openButton.addEventListener('click', () => {
       if (audio.paused) audio.play().catch(() => {});
       gate.classList.add('is-opening');
