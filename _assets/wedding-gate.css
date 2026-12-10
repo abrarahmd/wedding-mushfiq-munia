@@ -1,0 +1,104 @@
+html:has(#wedding-gate[open]) {
+  overflow: hidden;
+}
+
+#wedding-gate {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: radial-gradient(ellipse at center, #ffe6dc, #f2c9be);
+  color: #624227;
+}
+
+#wedding-gate::backdrop {
+  background: transparent;
+}
+
+.wedding-gate-button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: clamp(18px, 4vw, 23px) / 1.2 Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wedding-gate-button:focus-visible {
+  outline: none;
+}
+
+.wedding-gate-button:focus-visible .wedding-gate-label {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.wedding-gate-art {
+  --gate-ratio: .56254;
+  position: relative;
+  display: block;
+  width: min(calc(100vw - 24px), 490px, (100dvh - 76px) * var(--gate-ratio));
+  aspect-ratio: var(--gate-ratio);
+  perspective: 1100px;
+  mask-image: linear-gradient(to right, transparent, black 4% 96%, transparent),
+    linear-gradient(to bottom, transparent, black 6% 90%, transparent);
+  mask-composite: intersect;
+}
+
+.wedding-gate-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: url("wedding-gate.webp") left center / 200% 100% no-repeat;
+  transform-origin: left center;
+  transition: transform 720ms cubic-bezier(.55, .05, .24, 1);
+}
+
+.wedding-gate-panel:last-child {
+  right: 0;
+  left: auto;
+  background-position: right center;
+  transform-origin: right center;
+}
+
+#wedding-gate.is-opening {
+  animation: wedding-gate-reveal 760ms ease both;
+}
+
+.is-opening .wedding-gate-panel {
+  transform: rotateY(-76deg) translateX(-12%);
+}
+
+.is-opening .wedding-gate-panel:last-child {
+  transform: rotateY(76deg) translateX(12%);
+}
+
+@keyframes wedding-gate-reveal {
+  0%, 25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wedding-gate.is-opening {
+    animation-duration: 1ms;
+  }
+
+  .wedding-gate-panel {
+    transition: none;
+  }
+}
