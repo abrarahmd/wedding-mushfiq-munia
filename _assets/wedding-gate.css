@@ -50,8 +50,8 @@ html:has(#wedding-gate[open]) {
   outline: none;
 }
 
-.wedding-gate-button:focus-visible .wedding-gate-art {
-  filter: brightness(1.08);
+.wedding-gate-button:focus-visible .wedding-gate-prompt {
+  color: #783d4c;
 }
 
 .wedding-gate-prompt {
@@ -127,8 +127,8 @@ html:has(#wedding-gate[open]) {
   width: min(calc(100vw - 24px), 490px, (100dvh - 40px) * var(--gate-ratio));
   aspect-ratio: var(--gate-ratio);
   perspective: 1100px;
-  mask-image: linear-gradient(to right, transparent, black 4% 96%, transparent),
-    linear-gradient(to bottom, transparent, black 6% 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent),
+    linear-gradient(to bottom, transparent, black 10% 90%, transparent);
   mask-composite: intersect;
 }
 
