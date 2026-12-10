@@ -25,6 +25,7 @@ html:has(#wedding-gate[open]) {
   display: grid;
   place-items: center;
   align-content: center;
+  gap: 12px;
   width: 100%;
   height: 100%;
   padding: 12px;
@@ -37,15 +38,53 @@ html:has(#wedding-gate[open]) {
 }
 
 .wedding-gate-button:focus-visible {
+  outline: none;
+}
+
+.wedding-gate-button:focus-visible .wedding-gate-prompt {
   outline: 2px solid currentColor;
-  outline-offset: -5px;
+  outline-offset: 3px;
+}
+
+.wedding-gate-prompt {
+  position: relative;
+  z-index: 2;
+  padding: .2em .65em;
+  color: #643d29;
+  background: #fbdcd1;
+  border-radius: 999px;
+  font: italic clamp(24px, 6vw, 34px) / 1.2 Georgia, serif;
+}
+
+.wedding-gate-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wedding-gate-particles span {
+  position: absolute;
+  top: -2rem;
+  text-shadow: 0 0 5px #fff5e3;
+  animation: wedding-gate-fall var(--fall-duration) var(--fall-delay) linear infinite;
+}
+
+@keyframes wedding-gate-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  12%, 84% { opacity: .85; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--fall-drift), calc(100dvh + 4rem)) rotate(240deg);
+  }
 }
 
 .wedding-gate-art {
   --gate-ratio: .56254;
   position: relative;
   display: block;
-  width: min(calc(100vw - 24px), 490px, (100dvh - 76px) * var(--gate-ratio));
+  width: min(calc(100vw - 24px), 490px, (100dvh - 96px) * var(--gate-ratio));
   aspect-ratio: var(--gate-ratio);
   perspective: 1100px;
   mask-image: linear-gradient(to right, transparent, black 4% 96%, transparent),
@@ -93,5 +132,16 @@ html:has(#wedding-gate[open]) {
 
   .wedding-gate-panel {
     transition: none;
+  }
+
+  .wedding-gate-particles {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  /* The groom begins the second exported section. Its countdown sits about 61vw below that section's top. */
+  #PBhZ9sb8lC838g7f {
+    min-height: calc(100svh - 54vw);
   }
 }
