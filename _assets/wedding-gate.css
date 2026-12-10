@@ -50,15 +50,15 @@ html:has(#wedding-gate[open]) {
   outline: none;
 }
 
-.wedding-gate-button:focus-visible .wedding-gate-prompt {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
+.wedding-gate-button:focus-visible .wedding-gate-art {
+  filter: brightness(1.08);
 }
 
 .wedding-gate-prompt {
   grid-area: gate;
   align-self: end;
+  display: grid;
+  justify-items: center;
   position: relative;
   z-index: 2;
   margin-bottom: clamp(8px, 2dvh, 18px);
@@ -68,6 +68,20 @@ html:has(#wedding-gate[open]) {
   text-align: center;
   text-shadow: 0 1px 8px #fff1e7;
   white-space: nowrap;
+}
+
+.wedding-gate-prompt span {
+  grid-area: 1 / 1;
+  transition: opacity 320ms ease-in-out;
+}
+
+.wedding-gate-prompt span:last-child,
+.has-effects .wedding-gate-prompt span:first-child {
+  opacity: 0;
+}
+
+.has-effects .wedding-gate-prompt span:last-child {
+  opacity: 1;
 }
 
 .wedding-gate-effects {
@@ -156,7 +170,8 @@ html:has(#wedding-gate[open]) {
     animation-duration: 1ms;
   }
 
-  .wedding-gate-panel {
+  .wedding-gate-panel,
+  .wedding-gate-prompt span {
     transition: none;
   }
 
