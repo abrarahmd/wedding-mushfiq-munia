@@ -73,23 +73,11 @@
   </button>
 </dialog>
 <audio id="wedding-background-music" src="_assets/wedding-music.mp3" loop preload="none"></audio>
-<button id="wedding-music-control" type="button" hidden
-  style="position:fixed;right:1rem;bottom:1rem;z-index:100;padding:.55rem .9rem;border:1px solid #9d5468;border-radius:999px;background:#fff2f4;color:#411d2a;font:1rem Georgia,serif">
-  Pause music
-</button>
 <script>
 (() => {
   const gate = document.getElementById('wedding-gate');
   const openButton = gate.querySelector('button');
   const audio = document.getElementById('wedding-background-music');
-  const control = document.getElementById('wedding-music-control');
-
-  audio.addEventListener('play', () => { control.textContent = 'Pause music'; });
-  audio.addEventListener('pause', () => { control.textContent = 'Resume music'; });
-  control.addEventListener('click', () => {
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
-  });
 
   gate.addEventListener('cancel', event => event.preventDefault());
   openButton.addEventListener('click', () => {
@@ -101,8 +89,6 @@
   gate.addEventListener('animationend', event => {
     if (event.target !== gate) return;
     gate.close();
-    control.textContent = audio.paused ? 'Play music' : 'Pause music';
-    control.hidden = false;
     const invitation = document.getElementById('root');
     if (invitation) {
       invitation.tabIndex = -1;
@@ -115,7 +101,6 @@
     // If the gate stylesheet failed to load, leave the invitation reachable.
     if (getComputedStyle(gate).position !== 'fixed') gate.close();
   }
-  if (!gate.open) control.hidden = false;
 })();
 </script>
 </body></html>
